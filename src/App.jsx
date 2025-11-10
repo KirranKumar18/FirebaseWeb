@@ -1,13 +1,19 @@
 import React from 'react';
-import ChatBox from './components/ChatBox';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import SendMessage from './pages/SendMessage';
+import ViewData from './pages/ViewData';
 import './App.css';
 
 const App = () => {
     return (
-        <div className="App">
-            <h1>FIREBASE TUTORIAL</h1>
-            <ChatBox />
-        </div>
+        <Router>
+            <div className="App">
+                <Routes>
+                    <Route path="/" element={<SendMessage />} />
+                    <Route path="/view-data" element={<ViewData />} />
+                </Routes>
+            </div>
+        </Router>
     );
 };
 
